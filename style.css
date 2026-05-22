@@ -1,0 +1,415 @@
+/* Genel Sayfa Stili - Retro Masaüstü */
+:root {
+    /* Ana Tema Renkleri (Varsayılan Classic) */
+    --color-desktop-bg: #008080; 
+    --color-window-bg: #c0c0c0; /* Pencerelerin ve Görev Çubuğunun Rengi */
+    --color-light-border: #dfdfdf; 
+    --color-dark-border: #404040;  
+    --color-header-start: #000080; 
+    --color-header-end: #1084D8;   
+    --color-text-primary: #000;
+    --color-text-header: #fff;
+    --color-focus: #808080; 
+}
+
+body {
+    font-family: 'Consolas', 'Monaco', 'Lucida Console', monospace;
+    color: var(--color-text-primary);
+    overflow: hidden; 
+    height: 100vh;
+    margin: 0;
+    background-color: var(--color-desktop-bg);
+    cursor: default;
+}
+.hidden { display: none !important; }
+#background-video { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    object-fit: cover; 
+    z-index: -1; 
+}
+
+/* MASAÜSTÜ İKONLARI */
+.desktop-icon-container {
+    position: relative;
+    z-index: 1;
+}
+
+.desktop-icon { position: absolute; width: 80px; z-index: 5; text-align: center; cursor: pointer; border: 1px dashed transparent; user-select: none; }
+.desktop-icon:hover { background: rgba(255, 255, 255, 0.2); border: 1px dashed rgba(255, 255, 255, 0.5); }
+.desktop-icon img { width: 50px; height: 50px; image-rendering: pixelated; pointer-events: none; }
+.desktop-icon p { color: white; font-size: 0.9em; font-weight: bold; text-shadow: 1px 1px 2px #000; margin: 5px 0 0 0; pointer-events: none; }
+#icon-countdown { top: 30px; left: 30px; }
+#icon-player { top: 130px; left: 30px; }
+#messageButton { top: 230px; left: 30px; }
+#icon-playlist { top: 330px; left: 30px; }
+#icon-drive { top: 430px; left: 30px; } 
+#icon-pomodoro { top: 30px; left: 130px; }
+#icon-secret-pin { top: 130px; left: 130px; }
+#icon-weather { top: 230px; left: 130px; } 
+#icon-settings { top: 330px; left: 130px; } 
+
+/* Pixel Kedi Stilleri */
+.pixel-cat {
+    position: fixed;
+    bottom: 40px; 
+    right: 10px;
+    left: auto;
+    width: 60px; 
+    height: 60px; 
+    background-image: url('mewo-omori.gif');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: pixelated;
+    z-index: 999;
+    pointer-events: none;
+    user-select: none;
+    transition: none;
+}
+
+/* GÖREV ÇUBUĞU (TASKBAR) */
+.taskbar { 
+    position: fixed; bottom: 0; left: 0; width: 100%; height: 40px; 
+    background-color: var(--color-window-bg) !important; /* ÖNEMLİ: Değişkeni zorla uygula */
+    border-top: 2px solid var(--color-light-border); 
+    z-index: 1000; display: flex; align-items: center; padding: 0 5px; gap: 5px; box-sizing: border-box; 
+}
+.taskbar-button { 
+    height: 30px; background-color: var(--color-window-bg); border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 1px 1px 0 var(--color-text-primary); 
+    font-family: inherit; font-size: 0.9em; cursor: pointer; padding: 0 10px; display: flex; align-items: center; gap: 5px; white-space: nowrap; 
+}
+.taskbar-button:active, .taskbar-button.active { 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+    box-shadow: none; padding-top: 2px; padding-left: 12px; 
+}
+.taskbar-divider { 
+    height: 30px; width: 2px; 
+    background: var(--color-focus); 
+    border-right: 2px solid var(--color-light-border); 
+}
+#open-windows-container { display: flex; align-items: center; gap: 5px; height: 100%; }
+.taskbar-tab { 
+    height: 30px; background-color: var(--color-window-bg); border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 1px 1px 0 var(--color-text-primary); 
+    font-family: inherit; font-size: 0.9em; cursor: pointer; padding: 0 10px; display: flex; align-items: center; gap: 5px; white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; 
+}
+.taskbar-tab.active, .taskbar-tab:active { 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+    box-shadow: none; 
+    background-color: var(--color-window-bg) !important; 
+    filter: brightness(0.9); /* Aktif sekmeyi hafifçe koyulaştır */
+}
+
+.taskbar-clock-container {
+    margin-left: auto; 
+    margin-right: 5px; 
+    padding: 0 10px;
+    height: 30px; 
+    border: 2px solid;
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+    background-color: var(--color-window-bg) !important;
+    font-family: inherit;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+}
+#taskbar-time, #taskbar-date { line-height: 28px; }
+
+/* 3. PENCERELER (GENEL) */
+.window-box { 
+    position: absolute; min-width: 300px; 
+    background-color: var(--color-window-bg); 
+    padding: 2px; z-index: 10; border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 2px 2px 2px var(--color-text-primary); 
+}
+#player-window { width: 700px; max-width: 90%; top: 20px; left: 150px; }
+#countdown-window { width: 450px; top: 100px; left: 50px; }
+#playlist-window { width: 400px; top: 80px; left: 350px; }
+#birtcast-window { width: 600px; height: 450px; top: 50px; left: 200px; }
+#pomodoro-window { width: 300px; top: 150px; left: 400px; }
+#secret-window { width: 350px; top: 200px; left: 250px; z-index: 11; }
+#secret-pin-window { width: 300px; top: 150px; left: 500px; z-index: 11; }
+#weather-window { width: 300px; top: 180px; left: 50px; } 
+#settings-window { width: 350px; top: 250px; left: 200px; }
+
+
+.window-header { 
+    background: linear-gradient(90deg, var(--color-header-start), var(--color-header-end)); 
+    color: var(--color-text-header); 
+    padding: 4px 8px; display: flex; justify-content: space-between; align-items: center; cursor: move; font-weight: bold; 
+}
+.window-header .window-title { font-size: 1.1em; pointer-events: none; }
+#main-title { color: var(--color-text-header); font-size: 1.2em; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.7); margin: 0; padding: 0; pointer-events: none;}
+.window-controls { display: flex; gap: 3px; }
+.window-controls .control-btn { 
+    background: var(--color-window-bg); color: var(--color-text-primary); 
+    font-weight: bold; font-size: 0.9em; width: 20px; height: 18px; line-height: 18px; text-align: center; border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 1px 1px 0 var(--color-text-primary); cursor: pointer; 
+}
+.window-controls .control-btn:active { 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+    box-shadow: none; 
+}
+.window-body { padding: 10px; text-align: left; }
+
+/* PLAYER İÇERİĞİ */
+.music-player { display: flex; background: none; box-shadow: none; }
+.album-art-container { 
+    flex-basis: 40%; min-width: 200px; position: relative; border: 2px solid; 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+}
+#albumArt { width: 100%; height: 100%; object-fit: cover; }
+.playlist-selector { position: absolute; top: 10px; left: 10px; z-index: 10; display: flex; flex-direction: column; gap: 5px; }
+.pl-button { 
+    font-size: 1.5em; width: 40px; height: 40px; background-color: var(--color-window-bg); cursor: pointer; border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 1px 1px 0 var(--color-text-primary); 
+}
+.pl-button:active, .pl-button.active { 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+    box-shadow: none; 
+}
+.song-info-container { flex-basis: 60%; padding: 0 0 0 15px; }
+.player-tabs { display: flex; border-bottom: 2px solid var(--color-dark-border); margin-bottom: 10px; }
+.tab-button { 
+    flex: 1; padding: 8px 12px; background: #a0a0a0; border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    border-bottom: none; font-size: 1em; font-weight: bold; color: var(--color-text-primary); cursor: pointer; margin-bottom: -2px; 
+}
+.tab-button.active { background: var(--color-window-bg); border-bottom: 2px solid var(--color-window-bg); }
+.song-details { margin-bottom: 15px; }
+#songTitle { font-size: 1.5em; font-weight: bold; margin: 0; color: var(--color-text-primary); }
+#songArtist { font-size: 1.1em; margin: 5px 0 0 0; color: var(--color-header-start); }
+.player-controls { display: flex; gap: 15px; margin: 10px 0 15px 0; }
+.control-button { 
+    background: var(--color-window-bg); font-size: 1.2em; color: var(--color-text-primary); cursor: pointer; width: 50px; height: 40px; border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 1px 1px 0 var(--color-text-primary); 
+}
+.control-button:active { 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+    box-shadow: none; 
+}
+.play-pause { font-size: 1.5em; width: 60px; }
+.volume-bar-container { display: flex; align-items: center; gap: 10px; }
+.volume-icon { color: var(--color-text-primary); }
+#volumeSlider { cursor: pointer; width: 100%; }
+#volumeSlider::-webkit-slider-thumb { 
+    -webkit-appearance: none; appearance: none; width: 10px; height: 20px; 
+    background: var(--color-window-bg); border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 1px 1px 0 var(--color-text-primary); cursor: pointer; 
+}
+#volumeSlider::-moz-range-thumb { 
+    width: 10px; height: 20px; 
+    background: var(--color-window-bg); border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 1px 1px 0 var(--color-text-primary); cursor: pointer; 
+}
+#notesTextArea { 
+    width: 100%; height: 180px; background: white; border-radius: 0; padding: 10px; font-family: inherit; font-size: 1em; resize: none; box-sizing: border-box; border: 2px solid; 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+}
+.notes-footer { display: flex; justify-content: flex-end; margin-top: 10px; gap: 10px; }
+#saveStatus { font-size: 0.9em; color: green; font-weight: bold; }
+.retro-button { 
+    background-color: var(--color-window-bg); color: var(--color-text-primary); border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 1px 1px 0 var(--color-text-primary); padding: 8px 12px; font-family: inherit; font-weight: bold; cursor: pointer; font-size: 0.9em; 
+}
+.retro-button:active { 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+    box-shadow: none; padding-top: 10px; padding-left: 14px; 
+}
+#saveNotesButton { 
+    background-color: var(--color-window-bg); color: var(--color-text-primary); padding: 10px 20px; font-size: 1em; font-weight: bold; border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 1px 1px 0 var(--color-text-primary); 
+}
+#saveNotesButton:active { 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+    box-shadow: none; 
+}
+
+/* SAYAÇ PENCERESİ */
+#countdown-window .window-body { text-align: center; }
+#countdown-title { font-size: 1em; font-weight: bold; color: var(--color-text-primary); text-transform: uppercase; margin-bottom: 10px; }
+#countdown { 
+    display: flex; gap: 10px; background: white; padding: 15px; border: 2px solid; 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+    justify-content: center; 
+}
+.time-box { text-align: center; line-height: 1.1; }
+.time-box span { display: block; }
+.time-box span:first-child { font-size: 2.5em; font-weight: bold; color: var(--color-header-start); }
+.time-box span:last-child { font-size: 1em; font-weight: bold; color: var(--color-text-primary); }
+
+/* ŞARKI LİSTESİ PENCERESİ */
+.playlist-view-tabs { display: flex; margin-bottom: 10px; border-bottom: 2px solid var(--color-dark-border); }
+.playlist-view-tabs .tab-button { flex: 1; margin-bottom: -2px; }
+.list-container { 
+    height: 300px; background: white; overflow-y: auto; padding: 5px; border: 2px solid; 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+}
+#song-list-content { list-style: none; padding: 0; margin: 0; }
+#song-list-content li { padding: 5px; cursor: pointer; font-size: 0.9em; display: flex; justify-content: space-between; border-bottom: 1px dashed var(--color-window-bg); user-select: none; }
+#song-list-content li:hover { background-color: var(--color-header-start); color: white; text-shadow: 1px 1px 0 var(--color-text-primary); }
+#song-list-content li.playing { background-color: var(--color-focus); color: var(--color-light-border); font-weight: bold; }
+
+/* POMODORO PENCERESİ */
+.pomodoro-input-group { margin-bottom: 10px; font-weight: bold; }
+.pomodoro-input-group label { margin-right: 5px; font-size: 0.9em; }
+.retro-input, .pomodoro-input-group input[type="number"] {
+    width: 60px;
+    background: white;
+    border: 2px solid;
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border);
+    padding: 3px;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 1em;
+}
+.pomodoro-input-group input[type="number"]:disabled { background: var(--color-window-bg); color: var(--color-focus); }
+#pomodoro-timer-display { 
+    font-size: 3.5em; font-weight: bold; color: var(--color-header-start); background: white; padding: 10px; margin-bottom: 15px; border: 2px solid; 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+}
+.pomodoro-controls { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; }
+.retro-button:disabled { color: var(--color-focus); text-shadow: 1px 1px 0 var(--color-light-border); cursor: not-allowed; box-shadow: none; }
+.pomodoro-tree-count p { margin: 0 0 5px 0; font-weight: bold; }
+#tree-count-display { font-size: 1.5em; font-weight: bold; }
+
+/* GİZLİ PİN PENCERESİ */
+#pin-input {
+    width: 100px;
+    font-size: 1.2em;
+    text-align: center;
+    letter-spacing: 0.3em;
+}
+.pin-btn { margin-top: 10px; }
+.secret-photo {
+    width: 100%;
+    max-width: 250px;
+    border: 2px solid;
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border);
+    image-rendering: pixelated;
+}
+.secret-caption {
+    margin-top: 10px;
+    font-weight: bold;
+    color: var(--color-header-start);
+}
+
+/* MODAL PENCERE (MESAJ) */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 1500; }
+.modal-content { 
+    background: var(--color-window-bg); padding: 0; border-radius: 0; max-width: 500px; width: 90%; border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 2px 2px 2px var(--color-text-primary); font-family: inherit; 
+}
+.modal-content h2 { 
+    background: linear-gradient(90deg, var(--color-header-start), var(--color-header-end)); 
+    color: var(--color-text-header); font-size: 1.2em; font-weight: bold; margin: 0; padding: 4px 8px; display: flex; justify-content: space-between; align-items: center; cursor: move; 
+}
+.modal-content p { font-size: 1.1em; line-height: 1.6; color: var(--color-text-primary); margin: 15px; padding: 0; text-align: left; }
+.close-button { 
+    background: var(--color-window-bg); color: var(--color-text-primary); border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 1px 1px 0 var(--color-text-primary); cursor: pointer; font-weight: bold; width: 20px; height: 18px; line-height: 15px; 
+}
+.close-button:active { 
+    border-color: var(--color-dark-border) var(--color-light-border) var(--color-light-border) var(--color-dark-border); 
+    box-shadow: none; 
+}
+
+/* BAŞLAT MENÜSÜ */
+.start-menu { 
+    position: fixed; bottom: 40px; left: 0; width: 250px; background: var(--color-window-bg); border: 2px solid; 
+    border-color: var(--color-light-border) var(--color-dark-border) var(--color-dark-border) var(--color-light-border); 
+    box-shadow: 2px 2px 2px var(--color-text-primary); z-index: 2000; padding: 2px; 
+}
+.start-menu-header { background: var(--color-focus); color: #c0c0c0; padding: 5px; font-size: 1.1em; font-weight: bold; text-shadow: 1px 1px var(--color-text-primary); }
+.start-menu ul { list-style: none; margin: 0; padding: 5px; }
+.start-menu li { padding: 8px 10px; cursor: pointer; font-weight: bold; user-select: none; }
+.start-menu li:hover { background: var(--color-header-start); color: white; }
+.start-menu li.divider { height: 1px; background: var(--color-focus); border-bottom: 1px solid var(--color-light-border); padding: 0; margin: 5px 0; }
+
+
+/* === MOBİL UYUMLULUK KODLARI === */
+
+@media (max-width: 768px) {
+
+   
+    body {
+        background-color: var(--color-desktop-bg);
+    }
+
+    .window-box {
+        width: 95vw !important;
+        max-width: 95vw !important;
+        min-width: 280px;
+        top: 10px !important;
+        left: 2.5vw !important;
+    }
+
+    .music-player {
+        flex-direction: column;
+    }
+    .album-art-container {
+        min-width: unset;
+        width: 100%;
+    }
+    .song-info-container {
+        padding: 15px 0 0 0;
+    }
+
+    #birtcast-window {
+        height: 300px;
+    }
+
+    .desktop-icon-container {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        gap: 15px;
+        padding: 20px;
+        height: calc(100vh - 40px); 
+        box-sizing: border-box;
+    }
+
+    .desktop-icon {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 70px;
+    }
+    
+    .desktop-icon img { 
+        width: 45px; 
+        height: 45px; 
+        pointer-events: none;
+    }
+    .desktop-icon p { 
+        font-size: 0.8em; 
+        pointer-events: none;
+    }
+
+    .pixel-cat {
+        bottom: 45px;
+        right: 5px;
+        width: 50px;
+        height: 50px;
+    }
+}

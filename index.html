@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sena'nın Masaüstü</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <video id="background-video" muted loop playsinline>
+        <source src="arkaplan.mp4" type="video/mp4">
+    </video>
+    
+    <div id="taskbar-cat" class="pixel-cat"></div>
+
+    <div class="desktop-icon-container">
+        <div id="icon-countdown" class="desktop-icon">
+            <img src="ikon1.png" alt="Sayaç">
+            <p>Sayaç</p>
+        </div>
+        <div id="icon-player" class="desktop-icon">
+            <img src="ikon2.png" alt="Müzik">
+            <p>Müzik Çalar</p>
+        </div>
+        <div id="messageButton" class="desktop-icon">
+            <img src="ikon3.png" alt="Mesaj">
+            <p>Mesaj</p>
+        </div>
+        <div id="icon-playlist" class="desktop-icon">
+            <img src="ikon4.png" alt="Şarkı Listesi">
+            <p>Şarkı Listesi</p>
+        </div>
+        <div id="icon-drive" class="desktop-icon">
+            <img src="ikon5.png" alt="Dönem 3">
+            <p>Dönem 3</p>
+        </div>
+        <div id="icon-pomodoro" class="desktop-icon">
+            <img src="ikon6.png" alt="Pomodoro">
+            <p>Pomodoro</p>
+        </div>
+        <div id="icon-secret-pin" class="desktop-icon">
+            <img src="ikon7.png" alt="Gizli">
+            <p>???</p>
+        </div>
+        <div id="icon-weather" class="desktop-icon">
+            <img src="ikon_hava.png" alt="Hava Durumu">
+            <p>Üşütme!</p>
+        </div>
+        <div id="icon-settings" class="desktop-icon">
+            <img src="ikon_ayarlar.png" alt="Ayarlar">
+            <p>Ayarlar</p>
+        </div>
+    </div>
+
+    <div id="player-window" class="window-box hidden">
+        <div class="window-header">
+            <span class="window-title">🎵 Müzik Çalar</span>
+            <div class="window-controls">
+                <span id="min-player-btn" class="control-btn">_</span>
+                <span id="close-player-btn" class="control-btn">X</span>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="music-player">
+                <div class="album-art-container">
+                    <div class="playlist-selector">
+                        <button class="pl-button active" data-playlist="anaListe">🌷</button>
+                        <button class="pl-button" data-playlist="enerjik">🌙</button>
+                    </div>
+                    <img src="" id="albumArt" alt="Albüm Kapağı">
+                </div>
+                <div class="song-info-container">
+                    <div class="player-tabs">
+                        <button id="tab-music" class="tab-button active">Müzik</button>
+                        <button id="tab-notes" class="tab-button">Anı Defteri</button>
+                    </div>
+                    <div id="music-view-content">
+                        <div class="song-details">
+                            <h2 id="songTitle">...</h2>
+                            <h3 id="songArtist">...</h3>
+                        </div>
+                        <div class="player-controls">
+                            <button id="prevButton" class="control-button"><i class="fa-solid fa-backward-step"></i></button>
+                            <button id="playPauseButton" class="control-button play-pause"><i class="fa-solid fa-play"></i></button>
+                            <button id="nextButton" class="control-button"><i class="fa-solid fa-forward-step"></i></button>
+                        </div>
+                        <div class="volume-bar-container">
+                            <i class="fa-solid fa-volume-low volume-icon"></i>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                            <i class="fa-solid fa-volume-high volume-icon"></i>
+                        </div>
+                    </div>
+                    <div id="notes-view-content" class="hidden">
+                        <h2>Anı Defteri</h2>
+                        <textarea id="notesTextArea" placeholder="Bugün aklıma geldi de..."></textarea>
+                        <div class="notes-footer">
+                            <button id="saveNotesButton">Kaydet</button>
+                            <span id="saveStatus" class="hidden">Kaydedildi!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="countdown-window" class="window-box hidden">
+        <div class="window-header">
+            <h2 id="main-title">Sena'nın doktor olmasına son...</h2>
+            <div class="window-controls">
+                <span id="min-countdown-btn" class="control-btn">_</span>
+                <span id="close-countdown-btn" class="control-btn">X</span>
+            </div>
+        </div>
+        <div class="window-body">
+            <div id="countdown-title">Mezuniyete Kalan Süre:</div>
+            <div id="countdown">
+                <div class="time-box"><span id="days">00</span><span>Gün</span></div>
+                <div class="time-box"><span id="hours">00</span><span>Saat</span></div>
+                <div class="time-box"><span id="minutes">00</span><span>Dakika</span></div>
+                <div class="time-box"><span id="seconds">00</span><span>Saniye</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="playlist-window" class="window-box hidden">
+        <div class="window-header">
+            <span class="window-title">🎶 Şarkı Listesi</span>
+            <div class="window-controls">
+                <span id="min-playlist-btn" class="control-btn">_</span>
+                <span id="close-playlist-btn" class="control-btn">X</span>
+            </div>
+        </div>
+        <div class="window-body">
+           <div class="playlist-view-tabs">
+                <button id="tab-anaListe" class="tab-button active" data-list="anaListe">🌷 Chill</button>
+                <button id="tab-enerjik" class="tab-button" data-list="enerjik">🌙 Rock/Enerjik</button>
+            </div>
+            <div class="list-container">
+                <ul id="song-list-content"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="birtcast-window" class="window-box hidden"> 
+        <div class="window-header">
+            <span class="window-title">BırtCast</span>
+            <div class="window-controls">
+                <span id="min-birtcast-btn" class="control-btn">_</span>
+                <span id="close-birtcast-btn" class="control-btn">X</span>
+            </div>
+        </div>
+        <div class="window-body" style="padding: 0; height: 400px;">
+            <iframe 
+                src="" 
+                id="birtcast-iframe"
+                width="100%" 
+                height="100%" 
+                style="border:none;"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <div id="pomodoro-window" class="window-box hidden">
+        <div class="window-header">
+            <span class="window-title">🍅 Pomodoro</span>
+            <div class="window-controls">
+                <span id="min-pomodoro-btn" class="control-btn">_</span>
+                <span id="close-pomodoro-btn" class="control-btn">X</span>
+            </div>
+        </div>
+        <div class="window-body" style="text-align: center;">
+            <div class="pomodoro-input-group">
+                <label for="pomodoro-minutes">Süre (dakika):</label>
+                <input type="number" id="pomodoro-minutes" value="25" min="1" max="90">
+            </div>
+            <div id="pomodoro-timer-display">25:00</div>
+            <div class="pomodoro-controls">
+                <button id="pomodoro-start" class="retro-button" title="Başlat">Başlat</button>
+                <button id="pomodoro-pause" class="retro-button" disabled title="Duraklat">Duraklat</button>
+                <button id="pomodoro-reset" class="retro-button" disabled title="Sıfırla">Sıfırla</button>
+            </div>
+            <div class="pomodoro-tree-count">
+                <p>Kazanılan Ağaçlar:</p>
+                <span id="tree-count-display">🌳 0</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="secret-window" class="window-box hidden">
+        <div class="window-header">
+            <span class="window-title">...Sinyal Alındı...</span>
+            <div class="window-controls">
+                <span id="close-secret-btn" class="control-btn">X</span>
+            </div>
+        </div>
+        <div class="window-body" style="text-align: center;">
+            <p style="font-size: 1.2em; margin-top: 10px;">İlk ağacını kazandın!</p>
+            <p style="margin-bottom: 20px;">Ormanın büyümeye başladı...</p>
+            <p style="font-weight: bold; color: var(--color-header-start);">gizli şifren: eki eki dürt en uc</p>
+        </div>
+    </div>
+
+    <div id="secret-pin-window" class="window-box hidden">
+        <div class="window-header">
+            <span class="window-title">Kilitli</span>
+            <div class="window-controls">
+                <span id="min-secret-pin-btn" class="control-btn">_</span>
+                <span id="close-secret-pin-btn" class="control-btn">X</span>
+            </div>
+        </div>
+        <div class="window-body" style="text-align: center;">
+            <div id="pin-entry-screen">
+                <label for="pin-input" style="font-weight: bold; display: block; margin-bottom: 10px;">4 Haneli PIN Gir:</label>
+                <input type="password" id="pin-input" class="retro-input" maxlength="4">
+                <button id="pin-submit-btn" class="retro-button pin-btn" title="Giriş Yap">Giriş</button>
+                <p id="pin-error" style="color: red; font-size: 0.9em; height: 15px;"></p>
+            </div>
+            <div id="pin-success-screen" class="hidden">
+                <img src="foto.jpg" alt="Gizli Fotoğraf" class="secret-photo">
+                <p class="secret-caption">bunun ne olduğunu başka bir easter egg de öğreneceksin</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="weather-window" class="window-box hidden">
+        <div class="window-header">
+            <span class="window-title">🌡️ İzmit Hava Durumu</span>
+            <div class="window-controls">
+                <span id="min-weather-btn" class="control-btn">_</span>
+                <span id="close-weather-btn" class="control-btn">X</span>
+            </div>
+        </div>
+        <div class="window-body" style="text-align: center;">
+            <div id="weather-display-icon" style="font-size: 4em; margin-bottom: 10px;">⏳</div>
+            <h2 id="weather-city" style="color: var(--color-header-start); margin-bottom: 5px;">Kocaeli, İzmit</h2>
+            <p id="weather-description" style="font-size: 1.1em; font-weight: bold;">Veri Yükleniyor...</p>
+            <p id="weather-temp" style="font-size: 2em; margin: 10px 0;">--°C</p>
+            
+            <div style="font-size: 0.9em; margin-bottom: 10px;">
+                Nem: <span id="weather-humidity">--%</span> | Rüzgar: <span id="weather-wind">-- m/s</span>
+            </div>
+            
+            <button id="refresh-weather-btn" class="retro-button" title="Veriyi Yenile">Yenile</button>
+            <p style="font-size: 0.8em; margin-top: 10px;">(Güncellendi: <span id="weather-last-update">--</span>)</p>
+        </div>
+    </div>
+    
+    <div id="settings-window" class="window-box hidden">
+        <div class="window-header">
+            <span class="window-title">⚙️ Görüntü Özellikleri</span>
+            <div class="window-controls">
+                <span id="min-settings-btn" class="control-btn">_</span>
+                <span id="close-settings-btn" class="control-btn">X</span>
+            </div>
+        </div>
+        <div class="window-body">
+            <h3 style="margin-top: 0; color: var(--color-header-start);">Renk Teması Seçimi</h3>
+            <div id="theme-selector" style="display: flex; flex-direction: column; gap: 8px;">
+                <label>
+                    <input type="radio" name="theme" value="classic" checked> 💙 Windows Classic (Teal)
+                </label>
+                <label>
+                    <input type="radio" name="theme" value="contrast"> 🖤 Yüksek Kontrast (Siyah)
+                </label>
+                <label>
+                    <input type="radio" name="theme" value="rose"> 💜 Gül Teması (Pembe)
+                </label>
+                <label>
+                    <input type="radio" name="theme" value="forest"> 🌲 Orman Teması (Yeşil)
+                </label>
+                <label>
+                    <input type="radio" name="theme" value="ocean"> 🌊 Okyanus Teması (Mavi)
+                </label>
+                <label>
+                    <input type="radio" name="theme" value="warm"> ☕ Sıcak Kahve (Kahve)
+                </label>
+            </div>
+            <div class="notes-footer" style="margin-top: 15px; justify-content: flex-start;">
+                 <button id="apply-theme-btn" class="retro-button" title="Seçilen Temayı Uygula">Uygula</button>
+                 <button id="reset-theme-btn" class="retro-button" title="Varsayılan Temaya Dön">Sıfırla</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="start-menu" class="start-menu hidden">
+        <div class="start-menu-header">
+            <strong>SenaOS</strong>
+        </div>
+        <ul>
+            <li id="start-menu-birtcast">BırtCast</li>
+            <li class="divider"></li>
+            <li>Ayarlar (Yakında)</li>
+            <li>Kapat (Sakın!)</li>
+        </ul>
+    </div>
+
+    <div class="taskbar">
+        <button id="start-btn" class="taskbar-button">
+            <strong>Başlat</strong>
+        </button>
+        <div class="taskbar-divider"></div>
+        <div id="open-windows-container"></div>
+        <div class="taskbar-clock-container">
+            <span id="taskbar-time">16:17</span>
+            <span id="taskbar-date">30.10.2025</span>
+        </div>
+    </div>
+
+    <audio id="mainAudio" src="" loop></audio>
+    
+    <div id="messageModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="closeModalButton" class="close-button" title="Kapat">&times;</button>
+            <h2>O_o</h2>
+            <p>
+                Hayatın sana kaçacak yer bırakmadığı zamanlarda saklanabilmen için ufak bir köşe...
+                <br><br>
+                Bir düşünürün çok özel bir sözü vardır:
+                <br>
+                "Ben son kullanma tarihine bakmam, sena 'yiyebilirsin' der, ben de yerim."
+            </p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
